@@ -5,8 +5,8 @@ context-aware, aspect-oriented runtime adaptation in Java, using AspectJ to
 weave adaptation logic into applications based on their execution context
 (e.g. network availability, user attributes).
 
-- `report/` — the final dissertation (PDF).
-- `presentation/` — the defense slides (PDF).
+- `report/` — the final dissertation (PDF, in Greek).
+- `presentation/` — the defense slides (PDF, in Greek).
 - `coding/` — the software artefacts (see below).
 
 ## Layout of `coding/`
