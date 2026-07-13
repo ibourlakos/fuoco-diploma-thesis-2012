@@ -1,0 +1,41 @@
+#!/bin/bash
+
+source config/build.conf
+
+echo "Using compiler: $javac."
+echo "Sources directory: $coreSrcDir."
+echo "See config/build.conf for more.";
+echo
+
+echo -n "Cleaning up previous woven build..."
+if [ -f "$wovenDistDir/${mainClassName}.class" ]; then
+	rm -r ./$wovenDistDir/*
+fi
+echo "Clear."
+echo
+
+echo -n "Cleaning up previous unwoven build..."
+if [ -f "$unwovenDistDir/${mainClassName}.class" ]; then
+	rm -r ./$unwovenDistDir/*
+fi
+echo "Clear."
+echo
+
+echo "Compiling core source..."
+
+cwd="`pwd`"
+cd $coreSrcDir
+
+$javac \
+    -classpath $CLASSPATH:../../$libDir:$libJarMisc \
+    -d ../../$unwovenDistDir \
+    -source 1.5 \
+    -target 1.5 \
+    -sourcepath . \
+    -Xlint:-options \
+    *.java
+    
+cd $cwd
+
+echo "Compilation finished."
+echo

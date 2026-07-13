@@ -1,0 +1,14 @@
+#!/bin/bash
+
+echo "Cleaning is not fully supported yet."
+exit 0
+
+echo "Cleaning up previous woven build..."
+rm -r 
+echo "Clear."
+echo
+
+echo "Cleaning up previous build..."
+rm -r ./$unwovenDistDir/*
+echo "Clear."
+echo

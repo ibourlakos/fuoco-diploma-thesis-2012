@@ -1,0 +1,4 @@
+#!/bin/bash
+script/upgrade && \
+script/compile && \
+script/weave

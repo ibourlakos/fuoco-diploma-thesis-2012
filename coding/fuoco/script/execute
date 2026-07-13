@@ -1,0 +1,31 @@
+#!/bin/bash
+
+source config/build.conf
+
+echo "Using Java interpreter: $java."
+echo "Using Aspect Java interpreter: $aj."
+echo "Binaries directory: $wovenDistDir."
+echo "See config/build.conf for more.";
+echo
+
+cwd="`pwd`"
+if [ -f "$wovenDistDir/${mainClassName}.class" ]; then
+
+	echo "Executing woven..."
+	cd $wovenDistDir
+	$aj \
+		-classpath .:$CLASSPATH:../../$libDir:../../$unwovenDistDir:../../$libJarContext:../../$libJarMisc:../../$wovenDistDir \
+		$mainClassName
+
+else
+
+	echo "Executing unwoven..."
+	cd $unwovenDistDir
+	$java \
+		-classpath .:$CLASSPATH:../../$libDir:../../$unwovenDistDir:../../$libJarContext:../../$libJarMisc:../../$wovenDistDir \
+		$mainClassName
+fi
+
+exit
+
+cd $cwd

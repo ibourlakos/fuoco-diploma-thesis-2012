@@ -1,0 +1,36 @@
+# Reference material and progress notes, not part of the archive
+/biblio/
+/history/
+
+# Presentation: keep only the rendered PDF
+presentation/*
+!presentation/*.pdf
+
+# Report: keep only the rendered PDF
+report/*
+!report/*.pdf
+
+# Scratch/throwaway files, not part of the actual library (no package, doesn't compile)
+coding/ContextProject/CoinFlip.java
+coding/ContextProject/CoinSideContextProvider.java
+
+# NetBeans machine-local / generated project state
+coding/**/nbproject/private/
+coding/**/nbproject/genfiles.properties
+
+# Build outputs (compiled classes, woven/unwoven artifacts)
+coding/**/dist/
+coding/**/tmp/
+coding/**/build/
+*.class
+
+# Compiled jars - keep only the third-party AspectJ runtime, drop self-built jars
+*.jar
+!coding/**/lib/aspectjrt.jar
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.goutputstream-*

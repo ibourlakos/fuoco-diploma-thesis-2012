@@ -1,0 +1,5 @@
+#!/bin/bash
+cp \
+    -f \
+    ../ContextProject/dist/ContextProject.jar \
+    ./lib/

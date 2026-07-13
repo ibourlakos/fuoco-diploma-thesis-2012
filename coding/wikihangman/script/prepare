@@ -1,0 +1,10 @@
+#!/bin/bash
+
+source config/build.conf
+
+mkdir $srcDir &> /dev/null
+mkdir $coreSrcDir &> /dev/null
+mkdir $contextSrcDir &> /dev/null
+mkdir $distDir &> /dev/null
+mkdir $wovenDistDir &> /dev/null
+mkdir $unwovenDistDir &> /dev/null

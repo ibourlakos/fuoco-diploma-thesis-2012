@@ -1,0 +1,94 @@
+#!/bin/bash
+
+source config/build.conf
+
+echo "Using java compiler: $javac."
+echo "Using aspect compiler: $ajc."
+echo "Using java interpreter: $java."
+echo "Using aspect interpreter: $aj."
+echo "See config/build.conf for more.";
+echo
+
+echo -n "Cleaning up previous woven build..."
+if [ -f "$wovenDistDir/${mainClassName}.class" ]; then
+	rm -r ./$wovenDistDir/*
+fi
+echo "Clear."
+echo
+
+echo -n "Copying unwoven binaries..."
+cp -r ./$unwovenDistDir/* ./$wovenDistDir/
+echo "Copied."
+echo
+
+echo -n "Compiling context Java source..."
+
+cwd="`pwd`"
+cd $contextSrcDir
+
+$javac \
+    -cp $CLASSPATH:../../$libDir:../../$unwovenDistDir:../../$libJarContext:$libJarMisc \
+    -d ../../$wovenDistDir \
+    -source 1.5 \
+    -target 1.5 \
+    -sourcepath . \
+    -Xlint:-options \
+    *.java
+    
+cd $cwd
+
+echo "Compilation finished."
+echo
+
+echo "Weaving context and core source..."
+cwd="`pwd`"
+cd $wovenDistDir
+#echo \
+$ajc \
+    -inpath . \
+    -aspectpath .:../../$libDir:../../$wovenDistDir \
+    -classpath $CLASSPATH:../../$libDir:../../$unwovenDistDir:../../$libJarContext:../../$libJarMisc \
+    -d ../../$wovenDistDir \
+    -source 1.5 \
+    -1.5 \
+    -target 1.5 \
+    ../../$adaptationFactoryAspectSource \
+    ../../$adaptorSource
+cd $cwd
+
+echo "Creating custom aspect..."
+cwd="`pwd`"
+cd $wovenDistDir    
+
+cat `$aj \
+    -classpath $CLASSPATH:../../$libDir:../../$unwovenDistDir:../../$libJarContext:../../$libJarMisc:../../$wovenDistDir \
+    $adaptorClassName ../../$serializedContextFile` \
+     > ../../$customAdaptationSource
+
+
+cd $cwd
+
+
+# TODO gedit $customAdaptationSource
+echo
+
+echo -n "Final weaving..."
+
+cwd="`pwd`"
+cd $wovenDistDir
+
+$ajc \
+    -inpath . \
+    -aspectpath .:../../$libDir:../../$wovenDistDir \
+    -classpath $CLASSPATH:../../$libDir:../../$wovenDistDir:../../$libJarContext:../../$libJarMisc \
+    -d ../../$wovenDistDir \
+    -source 1.5 \
+    -1.5 \
+    -target 1.5 \
+    ../../$customAdaptationSource \
+    ../../$coreSrcDir/*.java
+    
+cd $cwd
+
+echo "Woven."
+echo
